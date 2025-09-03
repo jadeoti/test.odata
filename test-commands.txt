@@ -1,0 +1,57 @@
+# OData Service Test Commands
+# Run these commands to test the OData service endpoints
+
+## Basic Endpoints
+
+# Get all students
+curl "http://localhost:5000/odata/Students"
+
+# Get all courses  
+curl "http://localhost:5000/odata/Courses"
+
+# Get all grades
+curl "http://localhost:5000/odata/Grades"
+
+# Get OData metadata
+curl "http://localhost:5000/odata/$metadata"
+
+# Get CSDL file
+curl "http://localhost:5000/api/Metadata/csdl"
+
+## OData Query Features
+
+# Filter students by ID
+curl "http://localhost:5000/odata/Students?$filter=Id eq 1"
+
+# Select specific fields
+curl "http://localhost:5000/odata/Students?$select=FirstName,LastName,Email"
+
+# Expand navigation properties
+curl "http://localhost:5000/odata/Students?$expand=Grades"
+
+# Order by last name
+curl "http://localhost:5000/odata/Students?$orderby=LastName"
+
+# Top 2 records
+curl "http://localhost:5000/odata/Students?$top=2"
+
+# Count records
+curl "http://localhost:5000/odata/Students/$count"
+
+# Complex query - students with their grades and course info
+curl "http://localhost:5000/odata/Students?$expand=Grades($expand=Course)"
+
+## CRUD Operations
+
+# Create a new student (POST)
+curl -X POST "http://localhost:5000/odata/Students" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"FirstName\":\"Alice\",\"LastName\":\"Wonder\",\"Email\":\"alice@example.com\",\"EnrollmentDate\":\"2024-09-01T00:00:00Z\"}"
+
+# Update a student (PUT) - replace ID with actual student ID
+curl -X PUT "http://localhost:5000/odata/Students(4)" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"Id\":4,\"FirstName\":\"Alice\",\"LastName\":\"Wonderland\",\"Email\":\"alice.wonderland@example.com\",\"EnrollmentDate\":\"2024-09-01T00:00:00Z\"}"
+
+# Delete a student (DELETE) - replace ID with actual student ID
+curl -X DELETE "http://localhost:5000/odata/Students(4)"
